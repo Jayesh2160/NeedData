@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minimal Chat</title>
+  <meta name="description" content="A simple, minimalist chat application with SQLite backend and message history limits.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Toast notifications for client/server errors (e.g. rate limit, length validations) -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <div class="app-container">
+    
+    <!-- Screen 1: Username Join Screen -->
+    <div id="username-screen" class="screen">
+      <div class="logo-section">
+        <div class="logo-icon">MC</div>
+        <h1>Minimal Chat</h1>
+        <p>A simple chat app built for learning</p>
+      </div>
+      <form id="username-form" class="login-form">
+        <div class="input-group">
+          <label for="username-input" class="input-label">Choose your username</label>
+          <input 
+            type="text" 
+            id="username-input" 
+            class="text-input" 
+            placeholder="e.g. Alice" 
+            maxlength="25" 
+            required 
+            autocomplete="off"
+            autofocus
+          >
+        </div>
+        <button type="submit" class="btn-primary">Join Chat</button>
+      </form>
+    </div>
+
+    <!-- Screen 2: Active Chat Screen -->
+    <div id="chat-screen" class="app-container" style="display: none; border: none; max-width: 100%; height: 100%;">
+      <!-- Chat Header -->
+      <header class="chat-header">
+        <div class="header-info">
+          <h2>Minimal Chat</h2>
+          <div class="connection-status">
+            <div id="status-dot" class="status-dot"></div>
+            <span id="status-text">Connecting...</span>
+          </div>
+        </div>
+        <span class="db-limit-badge" title="Database strictly limits storage for resource management">Capped (Last 50)</span>
+      </header>
+
+      <!-- Message History List -->
+      <main id="message-container" class="chat-messages">
+        <!-- Messages will be injected dynamically here -->
+      </main>
+
+      <!-- Input Area -->
+      <footer class="chat-footer">
+        <form id="message-form" class="input-container">
+          <div class="chat-input-wrapper">
+            <input 
+              type="text" 
+              id="message-input" 
+              class="chat-input" 
+              placeholder="Type a message..." 
+              maxlength="280" 
+              required 
+              autocomplete="off"
+            >
+            <span id="char-counter" class="char-counter">0/280</span>
+          </div>
+          <button type="submit" class="btn-send" aria-label="Send message">
+            <svg viewBox="0 0 24 24">
+              <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"></path>
+            </svg>
+          </button>
+        </form>
+      </footer>
+    </div>
+
+  </div>
+
+  <!-- Include Socket.io (provided automatically by the Socket.io server) -->
+  <script src="/socket.io/socket.io.js"></script>
+  <!-- Main application script -->
+  <script src="app.js"></script>
+</body>
+</html>
