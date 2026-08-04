@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Minimal Chat</title>
+  <title>CraftChat</title>
   <meta name="description" content="A simple, minimalist chat application with SQLite backend and message history limits.">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -17,7 +17,7 @@
     <div id="username-screen" class="screen">
       <div class="logo-section">
         <div class="logo-icon">MC</div>
-        <h1>Minimal Chat</h1>
+        <h1>CraftChat</h1>
         <p>A simple chat app built for learning</p>
       </div>
       <form id="username-form" class="login-form">
@@ -43,13 +43,16 @@
       <!-- Chat Header -->
       <header class="chat-header">
         <div class="header-info">
-          <h2>Minimal Chat</h2>
+          <h2>CraftChat</h2>
           <div class="connection-status">
             <div id="status-dot" class="status-dot"></div>
             <span id="status-text">Connecting...</span>
           </div>
         </div>
-        <span class="db-limit-badge" title="Database strictly limits storage for resource management">Capped (Last 50)</span>
+        <div class="header-actions">
+          <button id="disconnect-btn" class="btn-primary header-disconnect-btn">Disconnect</button>
+          <span class="db-limit-badge" title="Database strictly limits storage for resource management">Capped (Last 50)</span>
+        </div>
       </header>
 
       <!-- Message History List -->

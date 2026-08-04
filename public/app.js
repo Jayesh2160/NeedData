@@ -14,6 +14,60 @@ const statusText = document.getElementById('status-text');
 let socket = null;
 let currentUsername = localStorage.getItem('chat_username') || '';
 
+// Minecraft Random Splash Texts
+const splashes = [
+  "Also try Terraria!",
+  "SQLite inside!",
+  "Pixelated!",
+  "Now with Web Audio!",
+  "Watch out for Creepers!",
+  "100% block-free!",
+  "Awesome community!",
+  "Capped at 50!",
+  "CraftChat Edition!",
+  "Antigravity coding!",
+  "Mining & Crafting!",
+  "Redstone powered!",
+  "Never dig straight down!",
+  "Don't hug Creepers!"
+];
+
+// Display a random splash text
+const splashTextElement = document.querySelector('.logo-section p');
+if (splashTextElement) {
+  const randomSplash = splashes[Math.floor(Math.random() * splashes.length)];
+  splashTextElement.textContent = randomSplash;
+}
+
+// Synthesize Minecraft pop pickup sound
+function playPopSound() {
+  try {
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContext) return;
+    const ctx = new AudioContext();
+    
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    
+    osc.type = 'triangle';
+    
+    const now = ctx.currentTime;
+    osc.frequency.setValueAtTime(450, now);
+    osc.frequency.exponentialRampToValueAtTime(1050, now + 0.05);
+    
+    gain.gain.setValueAtTime(0.12, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+    
+    osc.start(now);
+    osc.stop(now + 0.08);
+  } catch (e) {
+    console.error("Audio Context error:", e);
+  }
+}
+
 // Handle Username Session Initialization
 if (currentUsername) {
   showChatScreen();
@@ -82,6 +136,7 @@ function initSocketConnection() {
   socket.on('message', (msg) => {
     appendMessage(msg);
     scrollToBottom();
+    playPopSound();
   });
 
   // Receive errors from the server (e.g. rate limit exceeded, invalid payload)
@@ -203,4 +258,13 @@ function showToast(message) {
       toast.remove();
     });
   }, 4000);
+}
+
+// Handle Disconnect Button Click (Quit to Title)
+const disconnectBtn = document.getElementById('disconnect-btn');
+if (disconnectBtn) {
+  disconnectBtn.addEventListener('click', () => {
+    localStorage.removeItem('chat_username');
+    location.reload();
+  });
 }
